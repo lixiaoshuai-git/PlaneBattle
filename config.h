@@ -10,7 +10,7 @@
 #define BULLET_VAL 10
 #define ENEMY_NUM 20
 #define ENEMY_INTERVAL  90  //敌机出场时间间隔
-#define BOMB_PATH  ":/res/bomb-%1.png"   //炸弹资源图片
+#define BOMB_PATH  ":/new/res/bomb-%1.png"   //炸弹资源图片
 #define BOMB_NUM  20     //爆炸数量
 #define BOMB_MAX  7      //爆炸图片最大索引
 #define BOMB_INTERVAL 2   //爆炸切图时间间隔

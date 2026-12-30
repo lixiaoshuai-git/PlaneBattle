@@ -1,4 +1,4 @@
-#include "scoreManager.h"
+#include "scoremanager.h"
 const QString scoreManager::FILE_PATH = "highscore.dat";
 int scoreManager::getHighScore() {
     QFile file(FILE_PATH);

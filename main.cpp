@@ -1,7 +1,8 @@
 #include "widget.h"
 
-
 #include <QApplication>
+#include <ctime>
+#include <cstdlib>
 
 int main(int argc, char *argv[])
 {

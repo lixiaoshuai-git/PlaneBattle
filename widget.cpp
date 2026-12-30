@@ -3,10 +3,12 @@
 #include <QPainter>
 #include <QKeyEvent>
 #include <QDebug>
-#include <QICon>
+#include <QIcon>
 #include <ctime>
 #include <cstdlib>
 #include <QMessageBox>
+#include <QPalette>
+#include <QColor>
 #include "before.h"
 #include "play01.h"
 #include "over.h"
@@ -18,6 +20,12 @@ Widget::Widget(QWidget *parent) :
     ui(new Ui::Widget)
 {
     ui->setupUi(this);
+    this->before = new Before();
+    // 菜单标题为白色，需要深色背景；战斗画面会被地图全屏覆盖，不受影响
+    QPalette menuPal = palette();
+    menuPal.setColor(QPalette::Window, QColor(30, 30, 34));
+    setPalette(menuPal);
+    setAutoFillBackground(true);
     this->setWindowTitle("飞机大战");
     setWindowIcon(QIcon(":/new/res/app.ico"));
     this->resize(600,800);
@@ -150,7 +158,9 @@ Widget::Widget(QWidget *parent) :
     connect(over, &Over::backToMainMenu, this, [this](){
         music->playselectEffect();
         Widget::status = 0;
-        this->before = new Before();
+        if (!this->before) {
+            this->before = new Before();
+        }
         music->playbackMusic(music->menuMusic,music->menuv);
     });
     this->startTimer(20);//1秒后触发 某个函数
@@ -248,7 +258,9 @@ void Widget::paintEvent(QPaintEvent *event)
 
 
     if(Widget::status == 0){
-        before->draw(painter);
+        if (before) {
+            before->draw(painter);
+        }
         btn->setVisible(true);
         btn1->setVisible(true);
         btn2->setVisible(true);

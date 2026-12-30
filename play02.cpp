@@ -1,4 +1,4 @@
-#include "Play02.h"
+#include "play02.h"
 
 #include <QPixmap>
 
